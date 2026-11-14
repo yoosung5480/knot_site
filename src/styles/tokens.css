@@ -1,0 +1,21 @@
+:root {
+  /* 공방 전체 분위기는 이 팔레트에서 조정합니다. */
+  --color-background: #f8f7f1;
+  --color-surface: #fffef9;
+  --color-sage: #e5ecd9;
+  --color-sage-light: #f0f3e9;
+  --color-accent: #506443;
+  --color-accent-hover: #3d5031;
+  --color-text: #30392c;
+  --color-muted: #6d7566;
+  --color-border: #dbe0d0;
+  --color-error: #964632;
+  --radius-card: 16px;
+  --radius-control: 8px;
+  --content-width: 1240px;
+  --shadow-card: 0 16px 36px rgb(55 74 35 / 10%);
+  --font-body:
+    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
+    sans-serif;
+  --font-heading: "Noto Serif KR", "Batang", Georgia, serif;
+}
