@@ -1,0 +1,20 @@
+{
+  "scope": "dark-gallery-design-only",
+  "visual_verdict_status": "unavailable",
+  "score": null,
+  "threshold": 90,
+  "design_reference": "DESIGN.md",
+  "reference_photos": "Mood and color inspiration only; excluded from website and deployment",
+  "generated_screenshot": null,
+  "reasoning": "Same-session preview listen was denied with EPERM and headless Chrome exited 134. No visual screenshot or comparison score is claimed.",
+  "completed_checks": [
+    "38 tests passed",
+    "Typecheck/lint/build passed",
+    "All 25 behavior/app files unchanged",
+    "Theme variables resolved",
+    "Main text/control palette contrast checked"
+  ],
+  "next_actions": [
+    "Browser visual review when an allowed preview environment is available"
+  ]
+}

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createShopApi } from "../src/api/createShopApi.ts";
-import { seedProducts } from "../src/data/seedProducts.ts";
-import type { ShopState } from "../src/domain/types.ts";
+import { createShopApi } from "../src/behavior/api/createShopApi.ts";
+import { seedProducts } from "../src/behavior/data/seedProducts.ts";
+import type { ShopState } from "../src/behavior/domain/types.ts";
 
 function setup() {
   let saved: ShopState | null = null;
@@ -125,4 +125,45 @@ test("잘못된 수량·가격·숨긴 상품 구매를 차단한다", async () 
   await assert.rejects(api.saveProduct({ ...seedProducts[0], price: -100 }));
   await api.saveProduct({ ...seedProducts[0], hidden: true }, "product-1");
   await assert.rejects(api.createOrder(orderInput()), /구매할 수 없는/);
+});
+
+test("여러 장 이야기·사진 배치를 저장·복원하며 잘못된 블록은 상태에 공개하지 않는다", async () => {
+  const { api, storage } = setup();
+  const blocks = [
+    {
+      id: "text-1",
+      type: "text" as const,
+      content: "첫 이야기",
+      align: "center" as const,
+      width: "half" as const,
+    },
+    { id: "page-2", type: "page-break" as const, content: "" },
+    {
+      id: "photo-2",
+      type: "image" as const,
+      content: "images/knot-1.svg",
+      align: "right" as const,
+      width: "full" as const,
+    },
+  ];
+  const product = await api.saveProduct({ ...seedProducts[0], blocks });
+  const reloaded = createShopApi({ storage, seed: [] });
+  assert.deepEqual(reloaded.getSnapshot().products[0].blocks, blocks);
+  const before = api.getSnapshot();
+  await assert.rejects(
+    api.saveProduct({ ...product, blocks: [blocks[0], blocks[0]] }, product.id),
+    /작품 이야기/,
+  );
+  assert.equal(api.getSnapshot(), before);
+});
+
+test("작품을 숨기면 찜 배지에 빈 항목이 남지 않고 장바구니는 삭제 가능하게 유지한다", async () => {
+  const { api } = setup();
+  await api.toggleFavorite("product-1");
+  await api.addToCart("product-1", 1);
+  await api.saveProduct({ ...seedProducts[0], hidden: true }, "product-1");
+  assert.deepEqual(api.getSnapshot().favorites, []);
+  assert.equal(api.getSnapshot().cart.length, 1);
+  await api.setCartQuantity("product-1", 0);
+  assert.deepEqual(api.getSnapshot().cart, []);
 });

@@ -1,0 +1,11 @@
+{
+  "scope": "gallery-feature-2026-11-15",
+  "visual_verdict_status": "unavailable",
+  "score": null,
+  "threshold": 90,
+  "reference_images": ["참고이미지/KakaoTalk_Image_2026-11-15-00-15-47_001.jpeg", "참고이미지/KakaoTalk_Image_2026-11-15-00-15-47_002.jpeg", "참고이미지/KakaoTalk_Image_2026-11-15-00-15-48_003.jpeg", "참고이미지/KakaoTalk_Image_2026-11-15-00-15-48_004.jpeg"],
+  "generated_screenshot": null,
+  "reasoning": "Local preview listen denied with EPERM; installed headless Chrome aborted with exit 134. No screenshot or visual comparison score is claimed.",
+  "next_actions": ["Run browser visual QA when an allowed preview/browser environment is available"],
+  "completed_checks": ["Reference photos inspected", "Per-work price gate semantic SSR tests", "Editor and unchanged purchase SSR tests"]
+}

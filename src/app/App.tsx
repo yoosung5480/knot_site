@@ -1,9 +1,9 @@
 import { HashRouter, Link, Route, Routes } from "react-router";
-import { StoreLayout } from "../components/layout/StoreLayout";
-import { LandingPage } from "../pages/landing/LandingPage";
-import { ProductDetailPage } from "../pages/detail/ProductDetailPage";
-import { SellerPage } from "../pages/seller/SellerPage";
-import { CheckoutPage, OrderResultPage } from "../pages/checkout/CheckoutPage";
+import { StoreLayout } from "./connectors/StoreLayout";
+import { LandingPage } from "./pages/landing/LandingPage";
+import { ProductDetailPage } from "./pages/detail/ProductDetailPage";
+import { SellerPage } from "./pages/seller/SellerPage";
+import { CheckoutPage, OrderResultPage } from "./pages/checkout/CheckoutPage";
 
 // 정적 호스팅에서도 새로고침 가능한 URL: /#/products/product-1
 export function App() {

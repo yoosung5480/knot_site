@@ -1,0 +1,87 @@
+.button,
+.primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 14px;
+  text-align: center;
+}
+.primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+.button:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+}
+.primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+.field {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.input:hover {
+  border-color: #575c50;
+}
+textarea.input {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.9;
+}
+.message {
+  padding: 16px 20px;
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-sage-light);
+  color: var(--color-text);
+  font-size: 14px;
+}
+.help {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.eyebrow {
+  color: var(--color-accent);
+  letter-spacing: 0.14em;
+  font-size: 12px;
+}
+.empty {
+  padding: 100px 24px;
+  text-align: center;
+  color: var(--color-muted);
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+@media (max-width: 520px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .button,
+  .primary {
+    padding-inline: 18px;
+  }
+}

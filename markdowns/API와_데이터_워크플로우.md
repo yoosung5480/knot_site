@@ -1,3 +1,5 @@
+> 이전 구조 분석 기록입니다. 현재 분업·경로 기준은 [디렉토리구조.md](디렉토리구조.md)와 [디자인 전달 계약](01_디자인_전달계약.md)입니다. 파일 링크는 현재 위치로 연결했지만, 본문의 옛 경로·일부 타입 설명은 리팩토링 이전 기준입니다.
+
 # API와 데이터 워크플로우 보고서
 
 작성일: 2026-11-14  
@@ -52,12 +54,12 @@ flowchart TD
 
 | 위치 | 역할 | 먼저 볼 부분 |
 | --- | --- | --- |
-| [domain/types.ts](../src/domain/types.ts) | 데이터 모양 정의 | `ProductInput`, `ShopState`, `Order` |
-| [data/seedProducts.ts](../src/data/seedProducts.ts) | 예시 상품 6개 생성 | `samples` → `seedProducts` |
-| [api/shopApi.ts](../src/api/shopApi.ts) | 저장소·초기 상품을 조합해 공통 인스턴스 생성 | `createShopApi(...)` |
-| [api/createShopApi.ts](../src/api/createShopApi.ts) | 검증, 상품·장바구니·주문·모의결제 규칙 | `request`, `commit`, 반환 메서드 |
-| [api/storage.ts](../src/api/storage.ts) | 브라우저 저장·복원 | `load`, `save` |
-| [state/useShop.ts](../src/state/useShop.ts) | 공통 상태를 React에 연결 | `useSyncExternalStore` |
+| [domain/types.ts](../src/behavior/domain/types.ts) | 데이터 모양 정의 | `ProductInput`, `ShopState`, `Order` |
+| [data/seedProducts.ts](../src/behavior/data/seedProducts.ts) | 예시 상품 6개 생성 | `samples` → `seedProducts` |
+| [api/shopApi.ts](../src/behavior/api/shopApi.ts) | 저장소·초기 상품을 조합해 공통 인스턴스 생성 | `createShopApi(...)` |
+| [api/createShopApi.ts](../src/behavior/api/createShopApi.ts) | 검증, 상품·장바구니·주문·모의결제 규칙 | `request`, `commit`, 반환 메서드 |
+| [api/storage.ts](../src/behavior/api/storage.ts) | 브라우저 저장·복원 | `load`, `save` |
+| [state/useShop.ts](../src/behavior/state/useShop.ts) | 공통 상태를 React에 연결 | `useSyncExternalStore` |
 | `pages/*/use*.ts` | 페이지별 입력 상태와 API 호출 | 사용자 이벤트 핸들러 |
 | `pages/*/*Page.tsx` | 훅과 View 연결 | `model` 전달 |
 | `pages/*/*View.tsx` | HTML에 해당하는 JSX 구조, 표시, 이벤트 연결 | `value`, `onChange`, `onClick`, `onSubmit` |
@@ -117,7 +119,7 @@ interface ShopState {
 
 필터링에 API 요청은 없다. URL의 `category`, `color`, `price`, `stock`, `favorites`, `notice` 값을 훅이 읽는다. 현재 목록 화면은 `listProducts()`를 호출하지 않고 `useShop()`으로 읽은 상품을 직접 필터링한다.
 
-근거: [useLanding.ts](../src/pages/landing/useLanding.ts), [LandingView.tsx](../src/pages/landing/LandingView.tsx).
+근거: [useLanding.ts](../src/behavior/controllers/useLanding.ts), [LandingView.tsx](../src/design/pages/landing/LandingView.tsx).
 
 ### 5.2 판매자의 상품 등록·수정과 이미지
 
@@ -138,7 +140,7 @@ SellerView에서 이름·가격·재고·설명 입력
 
 상세페이지는 `product.blocks`를 순회해 `text`는 텍스트, `image`는 이미지로 표시한다. 입력한 설명이 HTML 파일을 생성하거나 덮어쓰는 방식이 아니다.
 
-근거: [useSeller.ts](../src/pages/seller/useSeller.ts), [readImage.ts](../src/lib/readImage.ts), [ProductDetailView.tsx](../src/pages/detail/ProductDetailView.tsx).
+근거: [useSeller.ts](../src/behavior/controllers/useSeller.ts), [readImage.ts](../src/behavior/lib/readImage.ts), [ProductDetailView.tsx](../src/design/pages/detail/ProductDetailView.tsx).
 
 ### 5.3 찜과 장바구니
 
@@ -157,7 +159,7 @@ SellerView에서 이름·가격·재고·설명 입력
 
 장바구니에는 상품 객체 전체 대신 ID와 수량을 저장한다. 화면에서는 `products`와 연결해 이름·이미지·현재 가격을 표시한다. 따라서 주문을 만들기 전 장바구니 금액은 상품 가격 수정의 영향을 받는다.
 
-근거: [useCart.ts](../src/components/cart/useCart.ts), [useLayout.ts](../src/components/layout/useLayout.ts).
+근거: [useCart.ts](../src/behavior/controllers/useCart.ts), [useLayout.ts](../src/design/components/layout/useLayout.ts).
 
 ### 5.4 바로 구매와 장바구니 주문
 
@@ -205,7 +207,7 @@ sequenceDiagram
 - 이미 `pending`이 아닌 주문의 결제를 다시 호출하면 기존 주문을 반환한다. `failed`·`cancelled` 주문을 같은 ID로 다시 성공시키는 기능은 없다.
 - 훅은 제출 중복을 막고, 결제 호출이 예외로 실패하면 같은 마운트 내에서 기존 주문 ID를 재사용한다. 새로고침 후 복구까지 보장하는 구조는 아니다.
 
-근거: [useCheckout.ts](../src/pages/checkout/useCheckout.ts), [createShopApi.ts](../src/api/createShopApi.ts), [CheckoutView.tsx](../src/pages/checkout/CheckoutView.tsx).
+근거: [useCheckout.ts](../src/behavior/controllers/useCheckout.ts), [createShopApi.ts](../src/behavior/api/createShopApi.ts), [CheckoutView.tsx](../src/design/pages/checkout/CheckoutView.tsx).
 
 ## 6. API 사용법과 샘플 코드
 
