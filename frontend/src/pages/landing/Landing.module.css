@@ -1,0 +1,227 @@
+.introduction {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 56px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.introMark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 60px;
+  border: 1px solid var(--color-border);
+  color: var(--color-accent);
+  font: 26px var(--font-heading);
+  flex-shrink: 0;
+}
+.introduction p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 2;
+  color: var(--color-muted);
+}
+.introduction strong {
+  color: var(--color-text);
+  font-weight: 400;
+}
+.introduction .introNote {
+  margin-left: auto;
+  font-size: 13px;
+}
+.catalog {
+  margin-top: 110px;
+  scroll-margin-top: 40px;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+}
+.eyebrow {
+  margin: 0 0 20px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--color-accent);
+}
+.heading h2 {
+  margin: 0;
+  font: 400 clamp(28px, 2.7vw, 38px) / 1.55 var(--font-heading);
+  letter-spacing: -0.04em;
+}
+.favoritesFilter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding-bottom: 8px;
+}
+.favoritesFilter input {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+.filterBar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 40px 0 60px;
+  padding-block: 20px;
+  border-block: 1px solid var(--color-border);
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+}
+.category,
+.selected {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+.category:hover {
+  color: var(--color-text);
+}
+.selected {
+  color: var(--color-accent);
+  box-shadow: 0 1px 0 var(--color-accent);
+}
+.filterDetails {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.filterDetails summary {
+  cursor: pointer;
+  padding: 5px 0;
+  list-style: none;
+  color: var(--color-muted);
+}
+.filterDetails summary::-webkit-details-marker {
+  display: none;
+}
+.filterDetails summary span {
+  margin-left: 20px;
+}
+.filterDetails[open] summary {
+  color: var(--color-text);
+}
+.filters {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  top: 100%;
+  margin-top: 12px;
+  min-width: 320px;
+  display: grid;
+  gap: 22px;
+  padding: 30px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.filters label {
+  display: grid;
+  gap: 8px;
+  color: var(--color-muted);
+}
+.filters select {
+  font-size: 14px;
+}
+.filters .checkFilter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.reset {
+  justify-self: start;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  padding: 4px 0;
+  color: var(--color-muted);
+  background: transparent;
+  font-size: 13px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 88px 64px;
+}
+@media (max-width: 1000px) {
+  .introduction {
+    gap: 24px;
+  }
+  .introduction .introNote {
+    max-width: 250px;
+  }
+  .grid {
+    gap: 68px 36px;
+  }
+}
+@media (max-width: 700px) {
+  .introduction {
+    padding-block: 36px;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .introduction p {
+    font-size: 14px;
+  }
+  .introduction .introNote {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    font-size: 13px;
+  }
+  .catalog {
+    margin-top: 68px;
+  }
+  .heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .heading h2 {
+    font-size: 29px;
+  }
+  .filterBar {
+    margin: 28px 0 38px;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .categories {
+    gap: 24px;
+  }
+  .category,
+  .selected {
+    font-size: 13px;
+  }
+  .filterDetails {
+    font-size: 13px;
+  }
+  .filters {
+    min-width: min(320px, calc(100vw - 48px));
+    padding: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 58px;
+  }
+  .filterDetails summary {
+    width: fit-content;
+  }
+  .filters {
+    left: 0;
+    right: auto;
+  }
+}
