@@ -8,9 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts src/pages/*/*.test.ts",
     "typecheck": "tsc -b",
-    "format": "prettier --write src tests public/brand.js"
+    "format": "prettier --write src tests public/brand.js",
+    "check:architecture": "node --experimental-strip-types --test tests/architecture.test.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

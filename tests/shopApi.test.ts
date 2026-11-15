@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createShopApi } from "../src/behavior/api/createShopApi.ts";
-import { seedProducts } from "../src/behavior/data/seedProducts.ts";
-import type { ShopState } from "../src/behavior/domain/types.ts";
+import { createShopApi } from "../src/shared/api/createShopApi.ts";
+import { seedProducts } from "../src/shared/data/seedProducts.ts";
+import type { ShopState } from "../src/shared/domain/types.ts";
 
 function setup() {
   let saved: ShopState | null = null;

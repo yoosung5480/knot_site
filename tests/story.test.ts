@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { DescriptionBlock } from "../src/behavior/domain/types.ts";
+import type { DescriptionBlock } from "../src/shared/domain/types.ts";
 import {
   groupStoryPages,
   insertStoryBlocks,
   moveStoryBlock,
   prepareStoryBlocks,
   reorderStoryBlock,
-} from "../src/behavior/lib/story.ts";
+} from "../src/shared/lib/story.ts";
 
 const text = (id: string, content = id): DescriptionBlock => ({
   id,

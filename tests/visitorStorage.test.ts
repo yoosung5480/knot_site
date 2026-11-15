@@ -4,9 +4,9 @@ import {
   createBrowserStorage,
   SHOP_STORAGE_KEY,
   VISITOR_STORAGE_KEY,
-} from "../src/behavior/api/storage.ts";
-import { createShopApi } from "../src/behavior/api/createShopApi.ts";
-import { seedProducts } from "../src/behavior/data/seedProducts.ts";
+} from "../src/shared/api/storage.ts";
+import { createShopApi } from "../src/shared/api/createShopApi.ts";
+import { seedProducts } from "../src/shared/data/seedProducts.ts";
 
 function browserFixture() {
   const originalStorage = Object.getOwnPropertyDescriptor(

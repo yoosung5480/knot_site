@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createBrowserStorage } from "../src/behavior/api/storage.ts";
-import { createShopApi } from "../src/behavior/api/createShopApi.ts";
-import { seedProducts } from "../src/behavior/data/seedProducts.ts";
-import type { ShopState } from "../src/behavior/domain/types.ts";
+import { createBrowserStorage } from "../src/shared/api/storage.ts";
+import { createShopApi } from "../src/shared/api/createShopApi.ts";
+import { seedProducts } from "../src/shared/data/seedProducts.ts";
+import type { ShopState } from "../src/shared/domain/types.ts";
 
 test("기존 저장 키의 상품·주문 복원, 저장 후 알림, 구독 해제를 유지한다", async () => {
   const values = new Map<string, string>();
