@@ -2,6 +2,13 @@
   "version": 1,
   "tasks": [
     {
+      "branch_name": "codex_dev",
+      "worktree_path": "/Users/yujin/Desktop/web_projects/knot_site",
+      "status": "active",
+      "created_at": "2026-11-16T02:00:46.681Z",
+      "updated_at": "2026-11-16T03:37:01.375Z"
+    },
+    {
       "branch_name": "dev",
       "worktree_path": "/Users/yujin/Desktop/web_projects/knot_site",
       "status": "active",

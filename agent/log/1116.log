@@ -1,0 +1,72 @@
+===== 주문정보_조회_시스템.md =====
+{
+  "summary": "현재 `frontend`에는 주문 생성·결과 조회와 localStorage 기반 주문 상태만 있고, 주문 목록/배송 단계/문자 인증은 없습니다. `backend/src/app.py`와 `context.md`도 비어 있으므로 프런트엔드와 백엔드 작업을 각각 배정해야 합니다.",
+  "jobs": [
+    {
+      "kind": "backend",
+      "target_dir": "backend/src",
+      "references": [
+        "backend/src/app.py",
+        "agent/DB연동.md",
+        "agent/tasks/주문정보_조회_시스템.md",
+        "frontend/src/shared/domain/types.ts:39-70",
+        "frontend/src/shared/api/createShopApi.ts:561-756",
+        "frontend/src/shared/api/storage.ts:11-251"
+      ],
+      "objective": "전화번호 기반 SMS OTP 인증과 인증 후 주문 조회 API를 구현한다. 주문 생성 시 인증된 전화번호와 연결하고, 주문 목록·주문 상세·배송 추적 정보를 영속 저장한다. 기존 Order 필드와 호환되는 서버 계약을 정의하며, OTP는 만료·재사용 방지·시도 횟수 제한을 적용한다. SMS 사업자는 교체 가능한 어댑터로 두고 개발 환경에서는 테스트용 발송 구현을 제공한다.",
+      "acceptance": [
+        "미인증 요청은 주문 목록·상세를 조회할 수 없다.",
+        "OTP 발송 API는 전화번호를 받고 requestId·만료 시각·재발송 제한 정보를 반환한다.",
+        "OTP 검증 API는 일회성 인증 토큰을 반환하며 만료 코드·오답·재사용 코드를 거부한다.",
+        "인증된 사용자는 자신의 주문 목록과 주문 상세만 조회할 수 있다.",
+        "주문 데이터에 작품 사진·이름, 주문일, 주문 상태, 주소지, 배송 단계, 갱신 시각, 배송조회 URL을 포함한다.",
+        "배송 단계는 `작품 준비 중`·`배송 중`·`배송 완료` 3단계로 표현된다.",
+        "서버 재시작 후에도 주문과 배송 상태가 보존되며 OTP 원문을 로그에 남기지 않는다.",
+        "프런트엔드가 사용할 JSON 계약을 `context.md`에 기록한다."
+      ]
+    },
+    {
+      "kind": "frontend",
+      "target_dir": "frontend/src",
+      "references": [
+        "ARCHITECTURE.md",
+        "frontend/src/AGENTS.md",
+        "frontend/README.md",
+        "agent/tasks/주문정보_조회_시스템.md",
+        "frontend/src/app/App.tsx:13-22",
+        "frontend/src/pages/checkout/types.ts",
+        "frontend/src/pages/checkout/useCheckout.ts",
+        "frontend/src/pages/checkout/CheckoutView.tsx",
+        "frontend/src/pages/checkout/Checkout.module.css",
+        "frontend/src/pages/order-result/index.ts",
+        "frontend/src/pages/order-result/types.ts",
+        "frontend/src/pages/order-result/OrderResultView.tsx",
+        "frontend/src/shared/domain/types.ts:39-70",
+        "frontend/src/shared/domain/validation.ts:51-76",
+        "frontend/src/shared/api/createShopApi.ts:561-756",
+        "frontend/src/shared/api/storage.ts:11-251",
+        "frontend/src/shared/hooks/useShop.ts",
+        "frontend/src/shared/ui/layout/StoreLayoutView.tsx:28-48",
+        "frontend/src/shared/ui/layout/StoreLayout.module.css",
+        "frontend/tests/helpers/fixtures.ts"
+      ],
+      "objective": "새 독립 페이지 `frontend/src/pages/orders/`를 추가해 `/orders` 주문 목록과 카드 펼침형 상세 조회를 구현한다. 주문서의 전화번호 입력 뒤 SMS 인증 UI를 연결하고, 인증 성공 후 서버 주문 목록을 불러온다. 기존 `/orders/:id` 주문 결과 URL과 모의결제 동작은 유지하며 주문 결과에서 주문 목록으로 이동할 수 있게 한다. API 호출·인증 상태·선택 주문 상태는 Hook이 소유하고 View는 명시적 모델만 사용한다.",
+      "acceptance": [
+        "`pages/orders`에 index·types·OrdersPage·OrdersView·useOrders·CSS·페이지 테스트를 둔다.",
+        "App에 `/orders` 라우트를 추가하고 전역 헤더 또는 주문 결과에서 접근할 수 있다.",
+        "전화번호 입력·인증번호 요청·인증번호 검증·재전송·오류·로딩 상태를 구현한다.",
+        "인증 전에는 주문 목록을 노출하지 않고, 인증 성공 후 작품 사진·이름·주문일·상태·주소지를 보여준다.",
+        "주문 카드 버튼으로 배송 상세를 펼치며 배송 진행 단계·갱신 시각·배송조회 버튼을 표시한다.",
+        "상세 영역은 세로 3단계 배송 카드로 `작품 준비 중`·`배송 중`·`배송 완료`를 표현한다.",
+        "API·저장소 호출은 Hook/shared API에 두고 View에서 직접 호출하지 않는다.",
+        "기존 localStorage 주문·주문 결과·모의결제 회귀와 Page Module R-01~R-11 규칙을 보존한다.",
+        "백엔드 API가 없는 개발 테스트를 위해 API 응답 fixture 또는 주입 가능한 adapter를 둔다."
+      ]
+    }
+  ],
+  "context_update_proposal": "`context.md`에 다음 내용을 추가한다. 1) `orders` 페이지: `/orders`에서 전화번호 SMS 인증 후 주문 목록을 조회하고, 카드 펼침으로 배송 상세와 3단계 배송 상태를 표시한다. 2) `checkout`: 주문 제출 전 전화번호 인증을 완료하며 인증된 전화번호를 주문 생성 API에 연결한다. 3) `order-result`: 기존 `/orders/:id` 주문 결과 URL과 모의결제를 유지하고 주문 목록 링크를 제공한다. 4) API 계약: `POST /api/auth/sms/request` 입력 `{phone}` → `{requestId,expiresAt,resendAfterSeconds}`; `POST /api/auth/sms/verify` 입력 `{requestId,phone,code}` → `{sessionToken,verifiedPhone,expiresAt}`; `GET /api/orders` 인증 헤더 → `{orders:[{id,items:[{name,image,quantity}],orderedAt,status,address,shipping:{stage,updatedAt,trackingUrl}}]}`; `GET /api/orders/:id` 인증 헤더 → `{order,shippingSteps:[{key,label,status,updatedAt}]}`. 주문 생성 연동이 필요하면 `POST /api/orders`는 인증 토큰과 `{items,delivery}`를 받아 서버가 금액·주문일·배송 초기 상태를 확정한다. 현재 주문은 `knot-shop-v1` localStorage에만 저장되고 배송·OTP 필드가 없으며 백엔드가 비어 있다는 한계도 기록한다.",
+  "questions": [
+    "SMS 발송 사업자와 운영용 인증번호 정책이 정해지지 않았으므로 provider-independent adapter와 개발용 stub을 기준으로 배정했습니다.",
+    "기존 브라우저 localStorage 주문을 서버 주문 원본으로 이전할지, 신규 주문부터 서버에 저장할지 결정이 필요합니다. 현재 배정은 신규 주문부터 서버 source of truth로 저장하는 방향입니다."
+  ]
+}

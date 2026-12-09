@@ -9,6 +9,16 @@
         "last_turn_id": "01a1dd4d-bad2-7411-b53c-8330733531cb",
         "last_thread_id": null
       }
+    },
+    "01a1e265-facf-7881-b7f5-b1235dd3efea": {
+      "ordinary_no_progress_guard": {
+        "fingerprint": "ordinary|reader와 coder 모두 **`thread.run()`을 사용해도 됩니다.** `run()`도 한 turn을 시작하고 완료까지 기다립니다. 작업 순서는 하네스가 통제하고, `turn()`은 스트리밍·중단·실행 중 개입이 필요할 때 선택하면 됩니다. [공식 sdk 문서](https://github.com/openai/codex/blob/main/sdk/python/docs/api-reference.md) 두 파일을 추가했습니다. - [agent_data_sample.py](/users/yujin/desktop/web_projects/knot_site/agent/agent_data_sample.py): reader·coder 입출력, 공통 목표·api 계약, 번호순 작업, 점검 결과 모델과 **하드코딩 샘플 1개**. 모든 필드에 description을 포함했습니다. - [agent_data_sample.md](/users/yujin/desktop/web_projects/knot_site/agent/agent_data_sample.md): 데이터 계층, 순차 실행 조건, thread 재사용 방식과 후속 기획 제안. 모델 json 왕복 변환, json 계약 7개와 예시의 일치, 실행 로직 부재를 확인했습니다. 기존 실행 코드는 수정하지 않았습니다.",
+        "first_seen_at": "2026-11-16T03:37:00.735Z",
+        "last_seen_at": "2026-11-16T03:37:00.735Z",
+        "repeat_count": 1,
+        "last_turn_id": "01a1e265-fcc3-75c3-8b13-52a728a7181f",
+        "last_thread_id": null
+      }
     }
   }
 }
